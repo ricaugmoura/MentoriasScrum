@@ -20,7 +20,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-sm text-slate-400 max-w-xs leading-relaxed">
-              Capacitando profissionais e times ágeis a alcançarem a excelência através de mentorias de alta performance e aprovação garantida.
+              Preparatórios independentes com aulas gravadas e acompanhamento individual.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ const Footer = () => {
             <div className="flex items-start gap-2.5 text-xs text-slate-500 leading-relaxed">
               <ShieldCheck className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
               <p>
-                As mentorias oferecidas são treinamentos preparatórios para capacitação e exames de certificação. PSM I e PSPO I são marcas registradas da Scrum.org. Este site não possui afiliação, patrocínio ou associação direta com a Scrum.org.
+                As mentorias oferecidas são treinamentos preparatórios para capacitação e exames de certificação. A MentoriasScrum não é afiliada, patrocinada nem endossada pela Scrum.org.
               </p>
             </div>
           </div>
