@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Star, ChevronLeft, ChevronRight, Quote, MessageSquare } from 'lucide-react';
 
 const Reviews = () => {
@@ -11,7 +11,7 @@ const Reviews = () => {
       try {
         const response = await fetch('/api/reviews');
         const data = await response.json();
-        if (data.success && data.reviews) {
+        if (response.ok && data.success && !data.mock && Array.isArray(data.reviews)) {
           setReviews(data.reviews);
         }
       } catch (error) {
@@ -31,15 +31,6 @@ const Reviews = () => {
   const handleNext = () => {
     setActiveIndex((prev) => (prev === reviews.length - 1 ? 0 : prev + 1));
   };
-
-  // Auto-rotate reviews every 8 seconds
-  useEffect(() => {
-    if (reviews.length === 0) return;
-    const interval = setInterval(() => {
-      handleNext();
-    }, 8000);
-    return () => clearInterval(interval);
-  }, [reviews, activeIndex]);
 
   if (loading) {
     return (
@@ -65,7 +56,7 @@ const Reviews = () => {
             <span>Avaliações Reais do Google Meu Negócio</span>
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
-            Quem fez, <span className="text-primary glow-text-primary">Aprova e Recomenda!</span>
+            O que dizem <span className="text-primary">os alunos</span>
           </h2>
         </div>
 
@@ -76,13 +67,13 @@ const Reviews = () => {
 
           {/* Testimonial Content */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-            {[reviews[activeIndex], reviews[(activeIndex + 1) % reviews.length]].map((review, idx) => (
+            {(reviews.length === 1 ? [reviews[activeIndex]] : [reviews[activeIndex], reviews[(activeIndex + 1) % reviews.length]]).map((review, idx) => (
               <div key={idx} className={`space-y-6 flex flex-col justify-between ${idx === 1 ? 'hidden md:flex' : 'flex'}`}>
                 <div className="space-y-4">
                   {/* Rating Stars */}
-                  <div className="flex justify-center gap-1">
-                    {[...Array(review.rating || 5)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-yellow-500 fill-yellow-500" />
+                  <div className="flex justify-center gap-1" aria-label={review.rating ? review.rating + " de 5 estrelas" : undefined}>
+                    {[...Array(Number.isInteger(review.rating) && review.rating >= 1 && review.rating <= 5 ? review.rating : 0)].map((_, i) => (
+                      <Star aria-hidden="true" key={i} className="w-5 h-5 text-yellow-500 fill-yellow-500" />
                     ))}
                   </div>
 
@@ -94,13 +85,16 @@ const Reviews = () => {
 
                 {/* Author Profile */}
                 <div className="flex items-center justify-center gap-3.5 pt-4">
-                  <img 
-                    src={review.profile_photo_url} 
-                    alt={review.author_name} 
+                  {review.profile_photo_url && <img
+                    src={review.profile_photo_url}
+                    alt=""
                     className="w-14 h-14 rounded-full border border-primary/20 object-cover"
-                  />
+                  />}
                   <div className="text-left">
-                    <p className="text-lg font-bold text-white tracking-wide">{review.author_name}</p>
+                    <p className="text-lg font-bold text-white tracking-wide">
+                    {review.author_url?.startsWith('https://www.google.com/') ?
+                      <a href={review.author_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{review.author_name}</a> : review.author_name}
+                  </p>
                     <p className="text-xs text-slate-500 font-semibold">{review.relative_time_description}</p>
                   </div>
                 </div>
@@ -109,9 +103,10 @@ const Reviews = () => {
           </div>
 
           {/* Controls */}
-          <div className="flex justify-center items-center gap-4 mt-8 pt-4 border-t border-dark-border/40 relative z-10">
+          {reviews.length > 1 && <div className="flex justify-center items-center gap-4 mt-8 pt-4 border-t border-dark-border/40 relative z-10">
             <button 
               onClick={handlePrev}
+              aria-label="Avaliação anterior"
               className="p-2.5 rounded-full bg-dark-card border border-dark-border text-slate-400 hover:text-white hover:border-slate-500 hover:bg-dark-card/90 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -123,7 +118,9 @@ const Reviews = () => {
                 <button
                   key={i}
                   onClick={() => setActiveIndex(i)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  aria-label={"Ver avaliação " + (i + 1)}
+                  aria-current={i === activeIndex ? "true" : undefined}
+                  className={`min-w-6 h-6 rounded-full transition-colors ${
                     i === activeIndex 
                       ? 'w-6 bg-primary' 
                       : 'bg-slate-600 hover:bg-slate-500'
@@ -134,11 +131,12 @@ const Reviews = () => {
 
             <button 
               onClick={handleNext}
+              aria-label="Próxima avaliação"
               className="p-2.5 rounded-full bg-dark-card border border-dark-border text-slate-400 hover:text-white hover:border-slate-500 hover:bg-dark-card/90 transition-all cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
-          </div>
+          </div>}
 
         </div>
 

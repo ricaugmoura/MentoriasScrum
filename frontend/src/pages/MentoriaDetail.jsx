@@ -2,10 +2,12 @@ import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { CheckCircle2, ArrowLeft, MessageCircle, ShieldAlert } from 'lucide-react';
 import { coursesData } from '../data/courses';
+import { mentors } from '../data/mentors';
 
 const MentoriaDetail = () => {
   const { slug } = useParams();
-  const course = coursesData[slug];
+  const course = Object.hasOwn(coursesData, slug) ? coursesData[slug] : null;
+  const courseMentors = mentors.filter((mentor) => mentor.courseSlugs.includes(slug));
 
   useEffect(() => {
     if (course) {
@@ -20,7 +22,7 @@ const MentoriaDetail = () => {
       document.title = 'Mentorias Scrum | Preparatórios para Certificação Ágil';
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) {
-        metaDesc.setAttribute('content', 'Prepare-se para as certificações ágeis da Scrum.org with nossos mentores especialistas. Mentorias Scrum focadas na sua aprovação.');
+        metaDesc.setAttribute('content', 'Preparatórios independentes com aulas gravadas e acompanhamento individual.');
       }
     };
   }, [course]);
@@ -29,7 +31,7 @@ const MentoriaDetail = () => {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-6">
         <ShieldAlert className="w-16 h-16 text-primary mx-auto" />
-        <h2 className="text-2xl font-bold text-white">Mentoria não encontrada</h2>
+        <h1 className="text-2xl font-bold text-white">Preparatório não encontrado</h1>
         <p className="text-slate-400">A mentoria solicitada não existe ou foi removida.</p>
         <Link to="/" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-dark font-bold">
           <ArrowLeft className="w-5 h-5" /> Voltar ao Início
@@ -43,12 +45,12 @@ const MentoriaDetail = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back link */}
-        <Link to="/" className="inline-flex items-center gap-2 text-slate-400 hover:text-primary transition-colors mb-8 font-semibold text-sm">
-          <ArrowLeft className="w-4 h-4" /> Voltar para o Início
+        <Link to="/#mentorias" className="inline-flex items-center gap-2 text-slate-400 hover:text-primary transition-colors mb-8 font-semibold text-sm">
+          <ArrowLeft className="w-4 h-4" /> Voltar aos preparatórios
         </Link>
 
         {/* Course Header Hero card */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-dark-card border border-dark-border glow-primary mb-12">
+        <div className="p-8 sm:p-12 rounded-3xl bg-dark-card border border-dark-border mb-12">
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
             {course.shield && (
               <img 
@@ -64,7 +66,7 @@ const MentoriaDetail = () => {
                 </span>
               )}
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-tight whitespace-pre-line">
-                Mentoria {course.title}
+                {course.title}
               </h1>
             
 
@@ -77,7 +79,7 @@ const MentoriaDetail = () => {
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-emerald-500 text-dark font-extrabold text-base hover:bg-emerald-600 active:scale-[0.98] transition-all cursor-pointer shadow-lg shadow-emerald-500/10"
               >
                 <MessageCircle className="w-5 h-5" />
-                Verifique Datas e Investimento
+                Consultar investimento pelo WhatsApp
               </a>
             </div>
 
@@ -90,17 +92,10 @@ const MentoriaDetail = () => {
           
           {/* Syllabus Outline Column */}
           <div className="lg:col-span-8 space-y-6">
-            <h2 className="font-display font-extrabold text-2xl text-white">Conteúdo Programático</h2>
+            <h2 className="font-display font-extrabold text-2xl text-white">Sobre o preparatório</h2>
             
             <div className="p-6 rounded-2xl bg-dark-card border border-dark-border/80">
-              <ul className="space-y-3">
-                {course.syllabus.flatMap(module => module.items).map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm sm:text-base text-slate-400">
-                    <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="space-y-3 text-slate-300 leading-relaxed"><p>{course.description}</p><p><strong className="text-white">Para quem:</strong> {course.audience}.</p></div>
             </div>
 
             {/* Direct CTA under Syllabus */}
@@ -112,7 +107,7 @@ const MentoriaDetail = () => {
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-emerald-500 text-dark font-extrabold text-base hover:bg-emerald-600 active:scale-[0.98] transition-all cursor-pointer shadow-lg shadow-emerald-500/10"
               >
                 <MessageCircle className="w-5 h-5" />
-                Verifique Datas e Investimento
+                Consultar investimento pelo WhatsApp
               </a>
             </div>
           </div>
@@ -126,43 +121,47 @@ const MentoriaDetail = () => {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                  <span>Didática simplificada baseada no Scrum Guide 2020.</span>
+                  <span>Aulas gravadas para estudar no seu ritmo.</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                  <span>Acesso direto com os mentores por Whatsapp.</span>
+                  <span>Acompanhamento individual pelo WhatsApp.</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                  <span>Simulados exclusivos semelhantes aos cobrados no exame.</span>
+                  <span>Preparação independente para o exame.</span>
                 </li>
               </ul>
             </div>
 
-            {/* Funcionamento? Card */}
+            {/* Como funciona Card */}
             <div className="p-6 rounded-2xl bg-dark-card/50 border border-dark-border/80 space-y-6">
-              <h3 className="font-display font-bold text-lg text-white border-b border-dark-border/60 pb-3">Funcionamento?</h3>
+              <h3 className="font-display font-bold text-lg text-white border-b border-dark-border/60 pb-3">Como funciona</h3>
               
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
                   <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                  <span>Disponibilização de todos materiais atualizados.</span>
+                  <span>Acesso às aulas gravadas sob demanda.</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
                   <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                  <span>Acesso direto com os mentores por Whatsapp.</span>
+                  <span>Acompanhamento individual pelo WhatsApp.</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
                   <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                  <span>Duas ou três aulas individuais com o mentor para dúvidas.</span>
+                  <span>Sessão individual agendada para tirar dúvidas.</span>
                 </li>
               </ul>
+              {courseMentors.length > 0 && (
+                <p className="text-sm text-slate-300"><strong className="text-white">Mentoria:</strong> {courseMentors.map((mentor) => mentor.name).join(' e ')}.</p>
+              )}
+              <Link to="/#mentores" className="inline-block text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Conheça os mentores</Link>
             </div>
 
             {/* Disclaimer */}
             <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 text-center">
               <p className="text-xs text-amber-500/80 font-medium">
-                Não somos um treinamento oficial scrum.org
+                Este preparatório é independente e não é um treinamento oficial da Scrum.org.
               </p>
             </div>
           </div>
