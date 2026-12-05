@@ -15,7 +15,7 @@ const Contato = () => {
     document.title = 'Fale com um Mentor | Contato - Mentorias Scrum';
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Entre em contato com nossos especialistas em agilidade e tire suas dúvidas sobre nossos preparatórios e acompanhamento individual.');
+      metaDesc.setAttribute('content', 'Entre em contato com nossos especialistas em agilidade e tire suas dúvidas sobre nossos cursos preparatórios e agendas de mentorias Scrum.');
     }
     return () => {
       document.title = 'Mentorias Scrum | Preparatórios para Certificação Ágil';
@@ -68,10 +68,10 @@ const Contato = () => {
         {/* Page Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight">
-            Entre em <span className="text-primary">Contato</span>
+            Entre em <span className="text-primary glow-text-primary">Contato</span>
           </h1>
           <p className="text-slate-400 leading-relaxed text-base">
-            Tem dúvidas sobre o formato das mentorias, formas de pagamento ou acompanhamento individual? Envie-nos uma mensagem.
+            Tem dúvidas sobre o formato das mentorias, formas de pagamento ou agendas? Envie-nos uma mensagem e responderemos o mais rápido possível.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ const Contato = () => {
                   </div>
                   <div>
                     <h4 className="text-xs text-slate-500 font-semibold uppercase tracking-wider">E-mail</h4>
-                    <p className="text-sm font-semibold text-slate-200 mt-1">Use o formulário de contato</p>
+                    <p className="text-sm font-semibold text-slate-200 mt-1">Use o formulário ao lado</p>
                   </div>
                 </div>
 

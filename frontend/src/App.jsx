@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -14,6 +14,12 @@ function App() {
     <Router>
       <ScrollToTop />
       <div className="flex flex-col min-h-screen bg-[#0b0f19] text-slate-100 selection:bg-primary selection:text-dark">
+        {/* Floating background glows */}
+        <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary/10 blur-[120px]"></div>
+          <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-primary/5 blur-[140px]"></div>
+        </div>
+
         {/* Global Navigation Header */}
         <Header />
 
@@ -28,12 +34,6 @@ function App() {
               <ProtectedRoute>
                 <Dashboard />
               </ProtectedRoute>
-            } />
-            <Route path="*" element={
-              <section className="max-w-4xl mx-auto px-4 py-20 text-center space-y-5">
-                <h1 className="text-3xl font-bold text-white">Página não encontrada</h1>
-                <Link to="/" className="inline-block font-semibold text-primary underline underline-offset-4">Voltar ao início</Link>
-              </section>
             } />
           </Routes>
         </main>

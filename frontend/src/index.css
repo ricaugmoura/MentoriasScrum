@@ -49,7 +49,3 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 180, 250, 0.5);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-}

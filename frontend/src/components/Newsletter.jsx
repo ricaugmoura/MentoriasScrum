@@ -51,18 +51,17 @@ const Newsletter = () => {
           {/* Texts */}
           <div className="space-y-3">
             <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
-              Quer receber novidades da MentoriasScrum?
+              Quer receber novidades sobre novas turmas?
             </h3>
             <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Receba por e-mail dicas de estudo e novidades sobre os preparatórios.
+              Inscreva-se na nossa newsletter e seja o primeiro a saber as datas das próximas mentorias preparatórias e receba dicas de Scrum.
             </p>
           </div>
 
           {/* Input Form */}
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
             <input
-              aria-label="Seu e-mail"
-                type="email"
+              type="email"
               placeholder="Digite seu melhor e-mail"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
